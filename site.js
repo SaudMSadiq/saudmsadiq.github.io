@@ -103,7 +103,7 @@ render();route()
 
 // Prepare a same-origin download before the click to preserve browser user activation.
 const resumeLink=$('#resume'), pdfHelp=$('#pdfHelp')
-fetch(resumeLink.href).then(async response=>{
+if(!matchMedia('(max-width: 900px)').matches)fetch(resumeLink.href).then(async response=>{
  if(!response.ok)return
  const bytes=await response.arrayBuffer()
  if(new TextDecoder().decode(bytes.slice(0,5))!=='%PDF-')return
@@ -117,3 +117,24 @@ resumeLink.addEventListener('click',()=>{
  helpTimer=setTimeout(()=>pdfHelp.hidden=true,15000)
 })
 pdfHelp.querySelector('button').onclick=()=>pdfHelp.hidden=true
+
+// Compact navigation for touch screens
+const menuButton=document.createElement('button'),nav=$('header nav')
+nav.id='navigation'
+menuButton.id='menu'
+menuButton.setAttribute('aria-controls',nav.id)
+menuButton.innerHTML='<i></i><i></i><i></i>'
+$('header').append(menuButton)
+function mobileMenu(show){
+ nav.classList.toggle('expanded',show)
+ menuButton.setAttribute('aria-expanded',String(show))
+ menuButton.setAttribute('aria-label',show?'Close menu':'Open menu')
+}
+mobileMenu(false)
+menuButton.onclick=()=>mobileMenu(!nav.classList.contains('expanded'))
+nav.addEventListener('click',e=>{if(e.target.closest('a'))mobileMenu(false)})
+document.addEventListener('click',e=>{if(!nav.contains(e.target)&&!menuButton.contains(e.target))mobileMenu(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('expanded')){mobileMenu(false);menuButton.focus()}})
+document.addEventListener('focusin',e=>{if(!e.target.closest('header'))mobileMenu(false)})
+window.addEventListener('hashchange',()=>mobileMenu(false))
+matchMedia('(max-width: 900px)').addEventListener('change',()=>mobileMenu(false))

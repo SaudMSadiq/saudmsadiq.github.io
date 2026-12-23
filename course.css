@@ -179,3 +179,14 @@ header h1 {
 }
 
 @media(max-width:760px){.layout{display:block}.layout>*{width:100%!important}}
+@media(max-width:950px){
+.layout{display:block}.layout>*{width:100%;min-width:0}
+.sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sidebar>*:not(.filter-group){grid-column:1/-1}
+.filter-group{margin:0;min-width:0}
+.sidebar select{font-size:16px;width:100%;min-height:44px}
+.course-list{max-height:42dvh}
+.course-item{min-height:50px}
+.course-details{overflow-wrap:anywhere}
+header h1{font-size:26px}
+}

@@ -57,3 +57,66 @@ main>div,.cards,dialog[open],#timeline section{animation:enter .43s ease both}
 @media (hover:hover){.skill:hover strong{transform:rotate(-7deg)}.skill strong{transition:transform .25s}}
 #pdfHelp{position:fixed;z-index:10;top:12px;right:4%;max-width:92%;padding:16px 42px 16px 18px;background:var(--card);color:var(--fg);box-shadow:0 6px 32px #0004;border:1px solid var(--line);border-radius:12px;font-size:14px;line-height:1.5}
 #pdfHelp a{color:var(--accent);text-decoration:underline}#pdfHelp button{position:absolute;right:12px;top:9px;font-size:22px}
+
+#menu{display:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hero>*,.split>*,.tools>*{min-width:0}
+dialog{max-height:88dvh;overscroll-behavior:contain;overflow-y:auto}
+body:has(dialog[open]){overflow:hidden}
+#close{position:sticky;top:0;width:44px;height:44px;background:var(--bg);border-radius:50%;z-index:2}
+@media(max-width:900px){
+ header,main,footer{width:90%}
+ header{position:relative;z-index:5;flex-wrap:nowrap;gap:8px;height:74px;padding:0}
+ #theme,#menu,#pause,#copy,#pdfHelp button{min-width:44px;min-height:44px}
+ #theme{margin-left:auto;font-size:28px}
+ #menu{display:grid;align-content:center;justify-content:center;gap:5px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+ #menu i{width:20px;height:2px;background:currentColor;transition:transform .2s}
+ #menu[aria-expanded=true] i:first-child{transform:translateY(7px) rotate(45deg)}
+ #menu[aria-expanded=true] i:nth-child(2){opacity:0}
+ #menu[aria-expanded=true] i:last-child{transform:translateY(-7px) rotate(-45deg)}
+ header nav{display:none;position:absolute;top:calc(100% + 4px);left:0;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 34px #0004;padding:8px;gap:4px;max-height:70dvh;overflow:auto}
+ header nav.expanded{display:grid;grid-template-columns:1fr 1fr;animation:enter .2s ease-out}
+ header nav a{padding:15px 6px;font-size:15px;text-align:center;border-radius:10px;color:var(--fg)}
+ header nav a[aria-current]{background:#9075ff22}
+ #resume{min-height:44px;padding:10px 14px}
+ .tools{align-items:stretch;flex-direction:column;gap:18px}
+ #query{width:100%;order:-1}
+ #filters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ #filters button{min-height:44px;padding:8px 3px}
+ #contact a{overflow-wrap:anywhere;display:inline-flex;align-items:center;min-height:44px}
+ .split{gap:20px;grid-template-columns:1fr}
+ #pdfHelp button{top:2px;right:0}
+ .actions a,.row a,footer a{display:inline-flex;align-items:center;min-height:44px}
+ .visual em{font-size:10px}
+ .art canvas{width:100%;height:100%;left:0;top:0}
+ .hero{padding:clamp(32px,7vw,54px) 0 30px;gap:16px}
+ .hero h1{font-size:clamp(44px,15vw,88px)}
+ .hero h2{font-size:clamp(19px,5.8vw,29px)}
+ .art{width:min(83%,320px)}
+ .intro p{line-height:1.55}
+ main>div:not(#home){padding-top:36px}
+ h1{margin-bottom:24px}
+ .actions{margin-top:22px}
+ footer{margin-top:44px;padding:16px 0 calc(16px + env(safe-area-inset-bottom));flex-wrap:wrap}
+}
+@media(min-width:821px) and (max-width:900px){.hero h1{font-size:8vw}.hero h2{font-size:2.6vw}}
+@media(max-width:580px){
+ .intro small{font-size:clamp(10px,2.9vw,12px);letter-spacing:-.025em}
+ .intro .actions{display:grid;grid-template-columns:1.1fr 1fr;gap:10px}
+ .intro .actions a{padding:13px 4px;justify-content:center}
+ .row{padding:23px 0 17px}.row h2{font-size:clamp(23px,6.5vw,32px)}
+ .row a{font-size:13px;white-space:nowrap}
+ .cards{gap:18px}
+ #stack .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .skill{padding:13px 8px;gap:7px;font-size:13px;flex-direction:column;text-align:center}
+ .skill strong{font-size:16px;padding:7px}
+ #gallery h2,#stack h2,#about h2,#timeline h2{margin:30px 0 16px;font-size:26px}
+ #timeline section{padding-left:18px}
+ #contact form{padding:18px}
+ dialog{width:94%;padding:14px;max-height:90dvh}
+ dialog h2{font-size:25px;overflow-wrap:anywhere}
+ dialog .actions a{justify-content:center;width:100%}
+ #large{max-width:100%}
+ #contact .actions{gap:24px}
+}
+@media(hover:none){.card:hover,.skill:hover,.primary:hover{transform:none}.card:active{border-color:var(--accent)}}
