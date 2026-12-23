@@ -66,18 +66,12 @@ body:has(dialog[open]){overflow:hidden}
 #close{position:sticky;top:0;width:44px;height:44px;background:var(--bg);border-radius:50%;z-index:2}
 @media(max-width:900px){
  header,main,footer{width:90%}
- header{position:relative;z-index:5;flex-wrap:nowrap;gap:8px;height:74px;padding:0}
- #theme,#menu,#pause,#copy,#pdfHelp button{min-width:44px;min-height:44px}
+ header{flex-wrap:wrap;gap:8px;height:auto;padding:12px 0}
+ #theme,#pause,#copy,#pdfHelp button{min-width:44px;min-height:44px}
  #theme{margin-left:auto;font-size:28px}
- #menu{display:grid;align-content:center;justify-content:center;gap:5px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
- #menu i{width:20px;height:2px;background:currentColor;transition:transform .2s}
- #menu[aria-expanded=true] i:first-child{transform:translateY(7px) rotate(45deg)}
- #menu[aria-expanded=true] i:nth-child(2){opacity:0}
- #menu[aria-expanded=true] i:last-child{transform:translateY(-7px) rotate(-45deg)}
- header nav{display:none;position:absolute;top:calc(100% + 4px);left:0;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 16px 34px #0004;padding:8px;gap:4px;max-height:70dvh;overflow:auto}
- header nav.expanded{display:grid;grid-template-columns:1fr 1fr;animation:enter .2s ease-out}
- header nav a{padding:15px 6px;font-size:15px;text-align:center;border-radius:10px;color:var(--fg)}
- header nav a[aria-current]{background:#9075ff22}
+ header nav{display:grid;order:3;width:100%;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:15px}
+ header nav a{display:flex;align-items:center;justify-content:center;min-height:44px;font-size:14px;text-align:center;border-radius:10px;color:var(--fg)}
+ header nav a[aria-current]{background:#9075ff26;color:var(--accent);box-shadow:inset 0 0 0 1px #9075ff45}
  #resume{min-height:44px;padding:10px 14px}
  .tools{align-items:stretch;flex-direction:column;gap:18px}
  #query{width:100%;order:-1}
@@ -120,3 +114,5 @@ body:has(dialog[open]){overflow:hidden}
  #contact .actions{gap:24px}
 }
 @media(hover:none){.card:hover,.skill:hover,.primary:hover{transform:none}.card:active{border-color:var(--accent)}}
+
+@media(max-width:660px){header nav{grid-template-columns:repeat(3,minmax(0,1fr))}header nav a{font-size:clamp(12px,3.6vw,15px)}.hero{padding-top:26px}}
