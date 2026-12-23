@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#171614">
+    <title>Savor | Restaurant Management</title>
+    <link rel="stylesheet" href="savor.css">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="site-header">
+            <a class="brand" href="#" data-page="dashboard" aria-label="Savor dashboard">
+                <span class="brand-mark">S.</span>
+                <span class="brand-copy">
+                    <strong>SAVOR</strong>
+                    <small>RESTAURANT MANAGEMENT</small>
+                </span>
+            </a>
+
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle"
+                    type="button" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
+            <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+                <button class="nav-item active" data-page="dashboard">Dashboard</button>
+                <button class="nav-item" data-page="menu">Menu</button>
+                <button class="nav-item" data-page="history">Order History</button>
+                <button class="nav-item" data-page="reservations">Reservations</button>
+                <button class="nav-item" data-page="customers">Customers</button>
+                <button class="nav-item" data-page="create-order">Create Order</button>
+                <button class="nav-item" data-page="prices">Prices</button>
+                <button class="nav-item" data-page="reviews">Reviews</button>
+                <button class="nav-item" data-page="reports">Reports</button>
+            </nav>
+
+            <div class="header-status">
+                <span class="status-dot"></span>
+                <span>Workspace</span>
+            </div>
+        </header>
+
+        <main id="page-content" class="page-content">
+            <!-- JavaScript renders the selected page here. -->
+
+        <div class="dashboard-intro">
+            <div>
+                <p class="eyebrow">The Savor management suite</p>
+                <h1 class="page-title">Good service starts<br>behind the scenes.</h1>
+                <p class="page-description">A considered view of your restaurant operations. Choose a workspace below to get started.</p>
+            </div>
+            <span class="date-stamp">Restaurant operations</span>
+        </div>
+
+        <div class="stats-grid">
+            
+                <article class="stat-card">
+                    <span class="stat-label">Total Orders</span>
+                    <strong class="stat-value">—</strong>
+                    <span class="stat-note">Connect database to view</span>
+                </article>
+            
+                <article class="stat-card">
+                    <span class="stat-label">Reservations</span>
+                    <strong class="stat-value">—</strong>
+                    <span class="stat-note">Connect database to view</span>
+                </article>
+            
+                <article class="stat-card">
+                    <span class="stat-label">Menu Items</span>
+                    <strong class="stat-value">—</strong>
+                    <span class="stat-note">Connect database to view</span>
+                </article>
+            
+                <article class="stat-card">
+                    <span class="stat-label">Customers</span>
+                    <strong class="stat-value">—</strong>
+                    <span class="stat-note">Connect database to view</span>
+                </article>
+            
+        </div>
+
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Your workspaces</p>
+                <h2>Manage the details.</h2>
+            </div>
+            <span class="section-kicker">8 available sections</span>
+        </div>
+
+        <div class="dashboard-grid">
+            
+                <article class="dashboard-card" data-navigate="menu" tabindex="0" role="button" aria-label="Open Menu Management">
+                    <span class="card-index">01 / 08</span>
+                    <div class="card-icon" aria-hidden="true">☷</div>
+                    <h3>Menu Management</h3>
+                    <p>Browse menu items, search by category, and check availability.</p>
+                    <span class="card-link">Open workspace &nbsp; ↗</span>
+                </article>
+            
+                <article class="dashboard-card" data-navigate="history" tabindex="0" role="button" aria-label="Open Order History">
+                    <span class="card-index">02 / 08</span>
+                    <div class="card-icon" aria-hidden="true">▤</div>
+                    <h3>Order History</h3>
+                    <p>Review customer orders, purchased items, and payment details.</p>
+                    <span class="card-link">Open workspace &nbsp; ↗</span>
+                </article>
+            
+                <article class="dashboard-card" data-navigate="reservations" tabindex="0" role="button" aria-label="Open Reservations">
+                    <span class="card-index">03 / 08</span>
+                    <div class="card-icon" aria-hidden="true">▦</div>
+                    <h3>Reservations</h3>
+                    <p>Check restaurant table availability for a reservation.</p>
+                    <span class="card-link">Open workspace &nbsp; ↗</span>
+                </article>
+            
+                <article class="dashboard-card" data-navigate="customers" tabindex="0" role="button" aria-label="Open Customers">
+                    <span class="card-index">04 / 08</span>
+                    <div class="card-icon" aria-hidden="true">♙</div>
+                    <h3>Customers</h3>
+                    <p>Register customers and manage customer information.</p>
+                    <span class="card-link">Open workspace &nbsp; ↗</span>
+                </article>
+            
+                <article class="dashboard-card" data-navigate="create-order" tabindex="0" role="button" aria-label="Open Create an Order">
+                    <span class="card-index">05 / 08</span>
+                    <div class="card-icon" aria-hidden="true">＋</div>
+                    <h3>Create an Order</h3>
+                    <p>Record a new restaurant order and its menu items.</p>
+                    <span class="card-link">Open workspace &nbsp; ↗</span>
+                </article>
+            
+                <article class="dashboard-card" data-navigate="prices" tabindex="0" role="button" aria-label="Open Price Management">
+                    <span class="card-index">06 / 08</span>
+                    <div class="card-icon" aria-hidden="true">$</div>
+                    <h3>Price Management</h3>
+                    <p>Update menu prices by category.</p>
+                    <span class="card-link">Open workspace &nbsp; ↗</span>
+                </article>
+            
+                <article class="dashboard-card" data-navigate="reviews" tabindex="0" role="button" aria-label="Open Review Management">
+                    <span class="card-index">07 / 08</span>
+                    <div class="card-icon" aria-hidden="true">☆</div>
+                    <h3>Review Management</h3>
+                    <p>Find and manage customer reviews.</p>
+                    <span class="card-link">Open workspace &nbsp; ↗</span>
+                </article>
+            
+                <article class="dashboard-card" data-navigate="reports" tabindex="0" role="button" aria-label="Open Employee Reports">
+                    <span class="card-index">08 / 08</span>
+                    <div class="card-icon" aria-hidden="true">▥</div>
+                    <h3>Employee Reports</h3>
+                    <p>Explore employee order statistics and reports.</p>
+                    <span class="card-link">Open workspace &nbsp; ↗</span>
+                </article>
+            
+        </div>
+    
+        </main>
+
+        <footer class="site-footer">
+            <span class="footer-brand">SAVOR.</span>
+            <span>Restaurant operations, thoughtfully managed.</span>
+        </footer>
+    </div>
+
+</body>
+</html>
